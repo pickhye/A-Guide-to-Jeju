@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로컬 카페 | A Guide to Jeju</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jeju: {
+              emerald: '#00A896',
+              deepblue: '#028090',
+              ocean: '#05668D',
+              slate: '#1E293B',
+              basalt: '#0F172A',
+              sand: '#F8FAF9',
+              citrus: '#F77F00',
+              mandarin: '#FB8500',
+              gold: '#FFB703',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .fade-in {
+      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-jeju-sand text-jeju-slate font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- GNB (Global Navigation Bar) -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-700/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-jeju-mandarin via-jeju-citrus to-jeju-emerald flex items-center justify-center text-white shadow-md shadow-jeju-mandarin/20 group-hover:scale-105 transition-transform duration-200">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </span>
+          <div class="flex flex-col">
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-jeju-mandarin transition-colors">A Guide to Jeju</span>
+            <span class="text-[10px] text-slate-400 font-medium tracking-wider uppercase">초행자를 위한 제주 가이드</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">홈</a>
+          <a href="food.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">로컬 맛집</a>
+          <a href="cafe.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-jeju-mandarin bg-slate-800/80 transition-colors">로컬 카페</a>
+          <a href="course.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">하루코스</a>
+        </nav>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="course.html" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-jeju-mandarin to-jeju-citrus text-white hover:brightness-110 shadow-sm shadow-jeju-mandarin/30 transition-all">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 추천 동선 보기
+          </a>
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="메뉴 열기">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-700/60 bg-jeju-basalt px-4 pt-3 pb-5 space-y-2">
+      <a href="index.html" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/50">홈</a>
+      <a href="food.html" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/50">로컬 맛집</a>
+      <a href="cafe.html" class="block px-3 py-2.5 rounded-lg text-base font-bold text-jeju-mandarin bg-slate-800/70">로컬 카페</a>
+      <a href="course.html" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/50">하루코스</a>
+      <div class="pt-2">
+        <a href="course.html" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-bold bg-jeju-mandarin text-white text-center">
+          <i data-lucide="map" class="w-4 h-4"></i> 하루 추천 동선 바로가기
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <!-- Header Banner -->
+    <section class="bg-gradient-to-b from-jeju-basalt to-slate-900 text-white py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-jeju-mandarin/20 border border-jeju-mandarin/40 text-amber-300 text-xs font-semibold mb-3">
+          Curated by Editor's Real Experience
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+          직접 방문한 제주 감성 카페 4선
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          작성자 블로그의 실제 방문 경험을 토대로, 공간의 무드와 시그니처 메뉴의 특색이 돋보이는 4곳을 엄선했습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <!-- Info notice -->
+      <div class="mb-8 p-4 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+        <i data-lucide="info" class="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5"></i>
+        <div>
+          <span class="font-bold">에디터 실방문 기반 안내:</span> 본 카페 리스트는 에디터의 실제 방문 경험(공간 무드, 시그니처 특색)을 바탕으로 작성되었습니다. 상세 영업시간 및 임시 휴무 여부는 <span class="bg-amber-200 px-1.5 py-0.5 rounded text-amber-900 font-semibold">[확인필요]</span> 상태이므로 방문 전 인스타그램 또는 포털을 확인하세요.
+        </div>
+      </div>
+
+      <!-- 4 Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        
+        <!-- Cafe Card 1: 고도 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 to-white">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-jeju-emerald border border-teal-200">뷰 & 다양한 메뉴</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1">
+                  <i data-lucide="alert-circle" class="w-3 h-3"></i> 영업시간 확인필요
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-jeju-basalt">고도</h2>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center text-jeju-emerald">
+              <i data-lucide="mountain-snow" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="mb-3">
+                <span class="text-xs font-bold text-jeju-emerald uppercase tracking-wider block mb-1">공간 무드</span>
+                <p class="text-slate-700 text-sm font-medium">
+                  시원하게 트인 창밖 풍경과 편안하고 정돈된 분위기의 뷰 맛집
+                </p>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                다양한 음료와 베이커리 라인업을 갖추고 있어 선택의 즐거움이 크며, 제주 고유의 자연 채광과 뷰를 감상하며 머물기 최적인 공간입니다.
+              </p>
+              
+              <div class="space-y-2 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-jeju-mandarin"></i> 주요 특징</span>
+                  <span class="text-slate-900 font-medium">메뉴 다양성 & 아름다운 뷰 조망</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> 영업시간/휴무</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요 (방문 전 매장 문의 권장)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> 상세 위치</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4 text-jeju-mandarin"></i>
+                <span>정보 출처: <strong>작성자 네이버 블로그 (pickhye)</strong></span>
+              </div>
+              <span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">실방문 검증</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cafe Card 2: 만첩 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 to-white">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-jeju-mandarin border border-amber-200">빙수 & 계절 디저트</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1">
+                  <i data-lucide="alert-circle" class="w-3 h-3"></i> 빙수시즌 확인필요
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-jeju-basalt">만첩</h2>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-jeju-mandarin">
+              <i data-lucide="ice-cream-cone" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="mb-3">
+                <span class="text-xs font-bold text-jeju-mandarin uppercase tracking-wider block mb-1">공간 무드</span>
+                <p class="text-slate-700 text-sm font-medium">
+                  단정하고 아늑한 결이 느껴지는 로컬 감성 디저트 공간
+                </p>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                곱게 갈아낸 얼음과 알찬 토핑의 조화가 돋보이는 빙수 맛집입니다. 여행 중 시원하고 달콤한 당 충전이 필요할 때 반드시 들러야 할 스팟입니다.
+              </p>
+              
+              <div class="space-y-2 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-jeju-mandarin"></i> 대표 시그니처</span>
+                  <span class="text-slate-900 font-medium">정성 가득한 시그니처 빙수</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> 영업시간/휴무</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요 (시즌별 변동 가능)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> 상세 위치</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4 text-jeju-mandarin"></i>
+                <span>정보 출처: <strong>작성자 네이버 블로그 (pickhye)</strong></span>
+              </div>
+              <span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">실방문 검증</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cafe Card 3: 미띠뽀티하우스 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 to-white">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">티(Tea) 전문 & 티타임</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1">
+                  <i data-lucide="alert-circle" class="w-3 h-3"></i> 예약/운영 확인필요
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-jeju-basalt">미띠뽀티하우스</h2>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+              <i data-lucide="cup-soda" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="mb-3">
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">공간 무드</span>
+                <p class="text-slate-700 text-sm font-medium">
+                  차분하고 고요한 티룸, 바쁜 일상을 내려놓는 정갈한 힐링 분위기
+                </p>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                제주의 바닷바람으로 얼어붙은 몸과 마음에 온기를 채워주는 프리미엄 티 전문 공간입니다. 깊고 그윽한 블렌딩 티와 다도를 음미할 수 있습니다.
+              </p>
+              
+              <div class="space-y-2 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-jeju-mandarin"></i> 대표 시그니처</span>
+                  <span class="text-slate-900 font-medium">몸을 녹이는 스페셜 티 셀렉션</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> 영업시간/휴무</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요 (차 주문 마감 확인)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> 상세 위치</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4 text-jeju-mandarin"></i>
+                <span>정보 출처: <strong>작성자 네이버 블로그 (pickhye)</strong></span>
+              </div>
+              <span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">실방문 검증</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cafe Card 4: 홈스윗홈 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 to-white">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-jeju-citrus border border-orange-200">수제 베이커리 & 디저트</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1">
+                  <i data-lucide="alert-circle" class="w-3 h-3"></i> 라인업 확인필요
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-jeju-basalt">홈스윗홈</h2>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-jeju-citrus">
+              <i data-lucide="cake" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="mb-3">
+                <span class="text-xs font-bold text-jeju-citrus uppercase tracking-wider block mb-1">공간 무드</span>
+                <p class="text-slate-700 text-sm font-medium">
+                  따스한 가정집처럼 포근하고 아기자기한 감성의 디저트 하우스
+                </p>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                매일 정성스레 구워내는 다채로운 수제 디저트와 향긋한 커피의 조합이 돋보이는 카페로, 달콤한 쉼표를 찍고 가기에 안성맞춤입니다.
+              </p>
+              
+              <div class="space-y-2 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-jeju-mandarin"></i> 대표 시그니처</span>
+                  <span class="text-slate-900 font-medium">다양한 핸드메이드 디저트 라인업</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> 영업시간/휴무</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요 (디저트 소진 시 마감)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-700 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> 상세 위치</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">확인필요</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4 text-jeju-mandarin"></i>
+                <span>정보 출처: <strong>작성자 네이버 블로그 (pickhye)</strong></span>
+              </div>
+              <span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">실방문 검증</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bottom Navigation CTA -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div>
+          <h3 class="text-lg font-bold text-jeju-basalt">맛집과 카페를 최적의 동선으로 잇는 방법</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">오전부터 저녁까지 알차게 즐기는 1일 타임라인 추천 코스를 확인해 보세요.</p>
+        </div>
+        <a href="course.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-jeju-emerald text-white text-xs sm:text-sm font-bold hover:brightness-110 transition-all flex-shrink-0">
+          <i data-lucide="navigation" class="w-4 h-4"></i> 하루 코스 보러가기
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-jeju-basalt text-slate-400 border-t border-slate-800 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-lg bg-jeju-mandarin flex items-center justify-center text-white">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+            </span>
+            <span class="text-base font-bold text-white">A Guide to Jeju</span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed mb-4">
+            제주를 처음 찾는 여행자를 위해 직접 경험한 로컬의 매력과 엄선된 미식 정보를 정직하게 전달합니다.
+          </p>
+          <div class="text-[11px] text-slate-500">
+            참고 출처: 작성자 네이버 블로그 (pickhye), 비짓제주(Visit Jeju), 한국관광공사
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-3">바로가기</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html" class="hover:text-jeju-mandarin transition-colors">홈 (메인)</a></li>
+            <li><a href="food.html" class="hover:text-jeju-mandarin transition-colors">로컬 맛집 4선</a></li>
+            <li><a href="cafe.html" class="hover:text-jeju-mandarin transition-colors">실방문 로컬 카페</a></li>
+            <li><a href="course.html" class="hover:text-jeju-mandarin transition-colors">하루 추천 코스</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-3">데이터 신뢰성 정책</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            영업시간 및 가격 등 변동 가능한 정보는 인공지능 임의 생성을 배제하고 <strong>'확인필요'</strong> 상태로 표기하여 여행자의 헛걸음을 예방합니다.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+        &copy; 2026 A Guide to Jeju. All rights reserved. Made for first-time travelers.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for Mobile Menu & Lucide -->
+  <script>
+    lucide.createIcons();
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
